@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Lava Leap — 3D Adventure</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌋</text></svg>" />
+</head>
+<body>
+
+<div id="game-container"></div>
+
+<!-- Death / flash vignette -->
+<div id="flash"></div>
+<div id="fade"></div>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="hud-left">
+    <div id="hud-level">Ember Steps</div>
+    <div id="hud-stats">
+      <span id="hud-time">⏱ 0:00</span>
+      <span id="hud-dist">🏃 0m</span>
+      <span id="hud-streak" class="hidden">🔥 ×2 streak</span>
+      <span id="hud-deaths">💀 0</span>
+    </div>
+  </div>
+  <div id="hud-center">
+    <div id="banner" class="hidden"></div>
+  </div>
+  <div id="hud-right">
+    <div id="hud-gems">💎 0 / 0</div>
+    <div id="hud-buttons">
+      <button id="btn-sound" class="icon-btn" title="Sound (M)">🔊</button>
+      <button id="btn-pause" class="icon-btn" title="Pause (Esc)">⏸</button>
+    </div>
+  </div>
+  <div id="controls-hint">
+    <b>WASD</b> Move &nbsp;·&nbsp; <b>Mouse</b> Camera &nbsp;·&nbsp; <b>Space</b> Jump &nbsp;·&nbsp; <b>Shift</b> Sprint &nbsp;·&nbsp; <b>R</b> Respawn
+  </div>
+</div>
+
+<!-- Mobile controls -->
+<div id="touch-controls" class="hidden">
+  <div id="joystick"><div id="joystick-knob"></div></div>
+  <div id="touch-buttons">
+    <button id="btn-touch-jump">JUMP</button>
+    <button id="btn-touch-sprint">RUN</button>
+  </div>
+</div>
+
+<!-- Main menu -->
+<div id="menu" class="overlay">
+  <div class="panel menu-panel">
+    <div class="logo">🌋</div>
+    <h1>LAVA <span>LEAP</span></h1>
+    <p class="tagline">The floor is lava. The rocks are sinking.<br/>One endless course — how far can you get?</p>
+    <button id="btn-play" class="big-btn">▶ &nbsp;Play Infinite</button>
+    <h2 class="section-title">Difficulty — object speed &amp; generation</h2>
+    <div id="difficulty-row">
+      <button class="diff-btn" data-diff="chill">🟢 Chill<br/><small>relaxed speeds</small></button>
+      <button class="diff-btn sel" data-diff="classic">🟡 Classic<br/><small>normal speed</small></button>
+      <button class="diff-btn" data-diff="inferno">🔴 Inferno<br/><small>1.45× speed!</small></button>
+    </div>
+    <div class="howto">
+      <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</div>
+      <div><kbd>Space</kbd> Jump</div>
+      <div><kbd>Shift</kbd> Sprint</div>
+      <div><kbd>Mouse</kbd> Look</div>
+      <div><kbd>R</kbd> Respawn</div>
+      <div><kbd>Esc</kbd> Pause</div>
+    </div>
+    <p class="tips">
+      🪨 Sinking rocks drop fast — keep moving!<br/>
+      🟠 Bounce pads · 🌀 Dash pads · 🚩 checkpoints · 💎 chain gems for streak bonuses
+    </p>
+  </div>
+</div>
+
+<!-- Pause -->
+<div id="pause-menu" class="overlay hidden">
+  <div class="panel">
+    <h1 class="small-title">Paused</h1>
+    <button id="btn-resume" class="big-btn">▶ &nbsp;Resume</button>
+    <button id="btn-restart" class="menu-btn">↻ &nbsp;New run</button>
+    <button id="btn-quit-pause" class="menu-btn">🏁 &nbsp;End run</button>
+  </div>
+</div>
+
+<!-- Level complete -->
+<div id="complete-menu" class="overlay hidden">
+  <div class="panel">
+    <div class="logo">🏆</div>
+    <h1 id="complete-title" class="small-title">Level Complete!</h1>
+    <p id="complete-subtitle"></p>
+    <div id="complete-stats"></div>
+    <div id="new-best"></div>
+    <button id="btn-replay" class="big-btn">↻ &nbsp;New infinite run</button>
+    <button id="btn-quit-complete" class="menu-btn">⌂ &nbsp;Main menu</button>
+  </div>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "./js/vendor/three.module.js" } }
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
