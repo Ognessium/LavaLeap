@@ -8,15 +8,17 @@ endless generated course. How far can you get?
 
 ## Run it locally
 
-The playable site lives in [`docs/`](docs/) (that's what GitHub Pages publishes).
-Three.js is vendored locally (`docs/js/vendor/`), so no CDN or install is needed —
-just serve the `docs` folder with any static server:
+Three.js is vendored locally (`js/vendor/`), so no CDN or install is needed —
+just serve the repo root with any static server:
 
 ```bash
-cd LavaLeap/docs
+cd LavaLeap
 python3 -m http.server 8765
 # then open http://127.0.0.1:8765
 ```
+
+The live deployment is GitHub Pages, served from the `main` branch root:
+<https://ognessium.github.io/LavaLeap/>
 
 ## Controls
 
@@ -65,13 +67,12 @@ dust, glow sprites, and a generative WebAudio soundtrack (Am–F–C–G plucks 
 ## Project layout
 
 ```
-docs/               GitHub Pages site root (published at ognessium.github.io/LavaLeap)
-  index.html        UI overlays (menu / HUD / pause / complete) + touch controls
-  css/style.css
-  js/main.js        engine: physics, camera, input, player animation, game state
-  js/world.js       Three.js world building: lava/sky shaders, platforms, hazards, decor
-  js/generator.js   infinite-mode segment generator + chunk streaming runtime
-  js/audio.js       procedural sound effects + generative music (WebAudio)
-  js/vendor/        vendored three.module.js (r160)
+index.html          UI overlays (menu / HUD / pause / complete) + touch controls
+css/style.css
+js/main.js          engine: physics, camera, input, player animation, game state
+js/world.js         Three.js world building: lava/sky shaders, platforms, hazards, decor
+js/generator.js     infinite-mode segment generator + chunk streaming runtime
+js/audio.js         procedural sound effects + generative music (WebAudio)
+js/vendor/          vendored three.module.js (r160)
 README.md           this file (repo root)
 ```
